@@ -1,0 +1,14 @@
+-- Initialize the moving speed
+local speed = 5
+
+function onUpdate()
+    -- Set the horizontal velocity to the speed variable
+    my.motion.velocityX = speed
+end
+
+function onCollide(other)
+    -- Reverse direction if hitting a solid wall
+    if other.hasTag("wall") then
+        speed = -speed
+    end
+end
