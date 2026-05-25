@@ -1,0 +1,15 @@
+function onUpdate(dt)
+  -- Check if character is colliding with ground or another tag
+  if my:isColliding("ground") then
+    -- Modifies the Y-axis velocity to send the character upward
+    my:modify("dynamic motion property velocity Y", 10, "Relative to current value")
+  end
+end
+IF YOU WANT TO MAKE A CHARACTER BOUNCE, MAKE SURE TO ENABLE "BOUNCE MODE" and "SOLID MODE"
+function onCollide(other)
+    -- Check if the character hit a "bouncy" tagged object
+    if other.hasTag("bouncy") then
+        -- Modify the character's dynamic motion velocity for a bounce
+        my.motion.velocityY = 15 -- Adjust this number for higher/lower bounces
+    end
+end
